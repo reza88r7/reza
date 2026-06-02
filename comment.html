@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ارسال کامنت | رضا رجبی</title>
+    <!-- کتابخانه EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // * مهم: Public Key خودت رو از EmailJS اینجا وارد کن *
+            emailjs.init("YOUR_PUBLIC_KEY_HERE"); 
+        })();
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #008080;
+            --secondary-color: #40E0D0;
+            --accent-color: #20B2AA;
+            --bg-color: #e0f7fa;
+            --text-color: #333;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 128, 128, 0.12);
+            --shadow-hover: 0 15px 40px rgba(0, 128, 128, 0.25);
+            --header-height: 60px;
+        }
+
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.8;
+            overflow-x: hidden;
+            padding-top: var(--header-height);
+        }
+
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border: 1px solid var(--white);
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.exit-btn {
+            background-color: rgba(255, 107, 107, 0.2);
+            border-color: #ff6b6b;
+        }
+
+        .nav-btn.exit-btn:hover {
+            background-color: #ff6b6b;
+            color: var(--white);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 40px 20px 60px;
+            text-align: center;
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header-content h1 {
+            font-size: 2.5em;
+            margin: 0;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .header-content p {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px 50px;
+        }
+
+        .section-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-right: 5px solid var(--secondary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+.section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.8em;
+            margin-top: 0;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 span {
+            font-size: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1em;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #b2dfdb;
+            border-radius: 12px;
+            font-family: 'Tahoma', sans-serif;
+            font-size: 1em;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 10px rgba(64, 224, 208, 0.3);
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            color: var(--white);
+            text-align: center;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 128, 128, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 128, 128, 0.5);
+        }
+
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .note {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 10px;
+            border-right: 4px solid #fdcb6e;
+            font-size: 0.95em;
+            margin-top: 20px;
+            color: #856404;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-nav">
+    <div class="nav-buttons">
+        <a href="index.html" class="nav-btn" title="بازگشت به صفحه اصلی">🏠 خانه</a>
+        <button class="nav-btn exit-btn" onclick="exitSite()" title="خروج از سایت">🚪 خروج</button>
+    </div>
+</div>
+
+<header>
+    <div class="header-content">
+        <h1>ارسال پیام به رضا</h1>
+        <p>نظر، سوال یا پیشنهاد خودت رو بنویس تا به ایمیل من ارسال بشه!</p>
+    </div>
+</header>
+
+<div class="main-container">
+    <div class="section-card animate-up">
+        <h2><span>✍️</span> فرم ارسال کامنت</h2>
+        <p>اطلاعات زیر را پر کنید. پیام شما به ایمیل من ارسال می‌شود.</p>
+        
+        <form id="commentForm">
+            <div class="form-group">
+                <label for="username">نام کاربری:</label>
+                <input type="text" id="username" placeholder="نام خود را وارد کنید..." required>
+            </div>
+<div class="form-group">
+                <label for="comment">نظر شما:</label>
+                <textarea id="comment" placeholder="نظر، سوال یا پیشنهاد خود را بنویسید..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+                ارسال کامنت 📧
+            </button>
+        </form>
+
+        <div class="note">
+            <strong>⚠️ توجه مهم:</strong> اگر نت ملی باشه یا به هر دلیلی نت قطع باشه، امکان ارسال کامنت وجود نداره. لطفاً اتصال اینترنت خود را بررسی کنید.
+        </div>
+    </div>
+</div>
+
+<script>
+    // * تنظیمات EmailJS - این‌ها رو با اطلاعات خودت پر کن *
+    const SERVICE_ID = 'YOUR_SERVICE_ID_HERE'; // سرویس ID خودت
+    const TEMPLATE_ID = 'YOUR_TEMPLATE_ID_HERE'; // تمپلیت ID خودت
+
+    function exitSite() {
+        window.close();
+        alert("مرورگر شما اجازه بستن صفحه را نمی‌دهد. لطفاً تب را ببندید.");
+    }
+
+    document.getElementById('commentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const btn = document.getElementById('submitBtn');
+        const username = document.getElementById('username').value.trim();
+        const comment = document.getElementById('comment').value.trim();
+        const date = new Date().toLocaleDateString('fa-IR');
+
+        if (!username || !comment) {
+            alert("لطفاً نام کاربری و نظر خود را وارد کنید!");
+            return;
+        }
+
+        // غیرفعال کردن دکمه
+        btn.disabled = true;
+        btn.innerText = "در حال ارسال... ⏳";
+
+        // ارسال ایمیل با EmailJS
+        const templateParams = {
+            username: username,
+            comment: comment,
+            date: date
+        };
+
+        emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
+            .then(function(response) {
+                console.log('✅ ایمیل با موفقیت ارسال شد!', response.status, response.text);
+                alert("✅ پیام شما با موفقیت ارسال شد!\nممنون از نظرت 😊");
+                document.getElementById('commentForm').reset();
+            }, function(error) {
+                console.error('❌ خطا در ارسال:', error);
+                alert("❌ خطا در ارسال پیام!\nلطفاً اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.");
+            })
+            .finally(function() {
+                // بازگرداندن دکمه
+                btn.disabled = false;
+                btn.innerText = "ارسال کامنت 📧";
+            });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پورتفولیوی رضا رجبی</title>
+    <style>
+        :root {
+            --primary-color: #008080; /* سبزآبی تیره */
+            --secondary-color: #40E0D0; /* سبزآبی روشن */
+            --accent-color: #20B2AA; /* آبی فیروزه‌ای */
+            --bg-color: #e0f7fa; /* رنگ ثابت و زیبا (جایگزین HSL) */
+            --text-color: #333;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 128, 128, 0.12);
+            --shadow-hover: 0 15px 40px rgba(0, 128, 128, 0.25);
+            --header-height: 60px;
+        }
+
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.8;
+            overflow-x: hidden;
+            padding-top: var(--header-height);
+        }
+
+        /* --- نوار ابزار بالا (Header Bar) --- */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border: 1px solid var(--white);
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.exit-btn {
+            background-color: rgba(255, 107, 107, 0.2);
+            border-color: #ff6b6b;
+        }
+
+        .nav-btn.exit-btn:hover {
+            background-color: #ff6b6b;
+            color: var(--white);
+        }
+
+        /* --- هدر اصلی و عکس --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 60px 20px 100px;
+            text-align: center;
+            position: relative;
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .photo-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto -80px;
+            border-radius: 50%;
+            border: 6px solid var(--white);
+            overflow: hidden;
+            background-color: #e0f7fa;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 10;
+            transition: transform 0.4s;
+        }
+
+        .photo-container:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4em;
+            color: var(--primary-color);
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-content {
+            margin-top: 90px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .name {
+            font-size: 3em;
+            font-weight: 900;
+            margin: 0;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        /* --- بدنه اصلی --- */
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px 50px;
+        }
+
+        .section-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border-right: 5px solid var(--secondary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* افکت هاور برای تمام باکس‌ها (شامل ورزش و افتخارات) */
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.8em;
+            margin-top: 0;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 span {
+            font-size: 1.5em;
+        }
+
+        p {
+            font-size: 1.1em;
+            color: #555;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        /* --- اطلاعات شخصی --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .info-box {
+            background-color: #f0fffd;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #b2dfdb;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .info-box:hover {
+            background-color: #e0f7fa;
+            transform: scale(1.05);
+            border-color: var(--secondary-color);
+        }
+
+        .info-box strong {
+            display: block;
+            color: var(--primary-color);
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        /* --- مهارت‌ها --- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #e0f2f1, #b2dfdb);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .skill-item:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 128, 128, 0.3);
+        }
+
+        /* --- مسیر یادگیری --- */
+        .timeline {
+            position: relative;
+            padding-right: 20px;
+            border-right: 3px solid var(--secondary-color);
+        }
+
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+            padding-right: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -26px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 2px var(--secondary-color);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* --- پروژه‌ها --- */
+        .project-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .project-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f0fffd;
+            border-radius: 12px;
+            border-right: 4px solid var(--secondary-color);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .project-item:hover {
+            background: #e0f7fa;
+            transform: translateX(-5px);
+        }
+
+        .project-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-icon {
+            font-size: 1.5em;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.1em;
+            letter-spacing: 2px;
+        }
+
+        /* --- ورزش و افتخارات --- */
+        .sports-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .sport-tag {
+            background-color: #e0f2f1;
+            color: var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            border: 1px solid var(--secondary-color);
+            transition: all 0.3s;
+        }
+
+        .sport-tag:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        .achievements-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .achievement-item {
+            background: #f0fffd;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-right: 3px solid var(--accent-color);
+            font-size: 0.95em;
+            transition: all 0.3s;
+        }
+
+        .achievement-item:hover {
+            background: #e0f7fa;
+            transform: translateX(-5px);
+        }
+
+        .achievement-item strong {
+            color: var(--primary-color);
+        }
+
+        /* --- ارتباط با من --- */
+        .comment-section {
+            position: relative;
+            text-align: center;
+            border-right-color: var(--primary-color);
+        }
+
+        .comment-icon {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2em;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: transform 0.3s;
+            z-index: 10;
+        }
+        .comment-icon:hover {
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        .btn-comment {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            color: var(--white);
+            text-align: center;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 128, 128, 0.3);
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn-comment:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 128, 128, 0.5);
+        }
+
+        /* --- انیمیشن‌ها --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+    </style>
+</head>
+<body>
+
+<!-- نوار ابزار بالا -->
+<div class="top-nav">
+    <div class="nav-buttons">
+        <a href="comment.html" class="nav-btn" title="ارسال کامنت">
+            💬 کامنت
+        </a>
+        <button class="nav-btn exit-btn" onclick="exitSite()" title="خروج از سایت">
+            🚪 خروج
+        </button>
+    </div>
+</div>
+
+<header>
+    <div class="photo-container">
+        <img src="reza.jpg" alt="رضا رجبی">
+        <div class="photo-placeholder">👤</div>
+    </div>
+    <div class="header-content">
+        <h1 class="name">رضا رجبی</h1>
+    </div>
+</header>
+
+<div class="main-container">
+
+    <!-- بخش 1: درباره من -->
+    <div class="section-card animate-up">
+        <h2><span>👋</span> درباره من</h2>
+        <p>
+            سلام! من رضا رجبی هستم، یک نوجوان ۱۷ ساله با اشتیاق فراوان به دنیای تکنولوژی و کدنویسی. 
+            از وقتی که اولین خط کد رو نوشتم، عاشق حل مسائل پیچیده و ساختن چیزهای جدید شدم. 
+            در حال حاضر در رشته ریاضی فیزیک در دبیرستان موسی صدر تحصیل می‌کنم و تمام وقت آزادیم رو صرف یادگیری زبان‌های برنامه‌نویسی و موتورهای بازی‌سازی می‌کنم.
+            هدف من اینه که در آینده نزدیک، بازی‌های ویدیویی خلاقانه و نرم‌افزارهای کاربردی بسازم که زندگی مردم رو آسون‌تر کنه.
+            باور دارم که هیچ مرزی برای یادگیری وجود نداره و هر روز فرصتی برای یاد گرفتن چیزهای جدیده!
+        </p>
+    </div>
+
+    <!-- بخش 2: اطلاعات شخصی -->
+    <div class="section-card animate-up delay-1">
+        <h2><span>📋</span> اطلاعات شخصی</h2>
+        <div class="info-grid">
+            <div class="info-box">
+                <strong>سن</strong>
+                <span>۱۷ سال</span>
+            </div>
+            <div class="info-box">
+                <strong>تاریخ تولد</strong>
+                <span>۱۳۸۸/۱۰/۰۷</span>
+            </div>
+            <div class="info-box">
+                <strong>شهر</strong>
+                <span>تهران</span>
+            </div>
+            <div class="info-box">
+                <strong>مدرسه</strong>
+                <span>موسی صدر</span>
+            </div>
+            <div class="info-box">
+                <strong>رشته</strong>
+                <span>ریاضی فیزیک</span>
+            </div>
+            <div class="info-box">
+                <strong>علاقه</strong>
+                <span>بازی‌سازی</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card animate-up delay-2">
+        <h2><span>💻</span> مهارت‌های فنی</h2>
+        <p>من در حال یادگیری و تسلط بر ابزارهای زیر هستم:</p>
+        <div class="skills-container">
+            <span class="skill-item">Python</span>
+            <span class="skill-item">JavaScript</span>
+            <span class="skill-item">HTML & CSS</span>
+            <span class="skill-item">C++</span>
+            <span class="skill-item">SQL</span>
+            <span class="skill-item">Godot Engine</span>
+            <span class="skill-item">Unity</span>
+            <span class="skill-item">Git & GitHub</span>
+            <span class="skill-item">Algorithms</span>
+            <span class="skill-item">Data Structures</span>
+        </div>
+    </div>
+
+    <!-- بخش 4: مسیر یادگیری -->
+    <div class="section-card animate-up delay-3">
+        <h2><span>🚀</span> مسیر یادگیری من</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-date">۱۳۹۸ - ۱۳۹۹</span>
+                <p>شروع علاقه به کامپیوتر و بازی‌های ویدیویی</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">۱۴۰۰</span>
+                <p>یادگیری مقدماتی HTML و CSS برای ساخت صفحات ساده</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">۱۴۰۱</span>
+                <p>شروع یادگیری Python و C++ در مدرسه</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">۱۴۰۲</span>
+                <p>آشنایی با موتورهای بازی‌سازی Unity و Godot</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">۱۴۰۳ - اکنون</span>
+                <p>توسعه پروژه‌های شخصی و یادگیری پیشرفته جاوااسکریپت و SQL</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- بخش 5: پروژه‌های ساخته شده -->
+    <div class="section-card animate-up">
+        <h2><span>🎮</span> بازی‌های ساخته شده</h2>
+        <p>چند نمونه از پروژه‌هایی که تا الان با موتورهای بازی‌سازی و زبان‌های مختلف کدنویسی کردم:</p>
+        <ul class="project-list">
+            <li class="project-item">
+                <div class="project-info">
+                    <span class="project-icon">💰</span>
+                    <span><strong>Money:</strong> شبیه‌سازی مدیریت مالی</span>
+                </div>
+                <div class="stars">★★★★★</div>
+            </li>
+            <li class="project-item">
+                <div class="project-info">
+                    <span class="project-icon">⚔️</span>
+                    <span><strong>Knight Go:</strong> بازی استراتژیک شوالیه</span>
+                </div>
+                <div class="stars">★★★★★</div>
+            </li>
+            <li class="project-item">
+                <div class="project-info">
+                    <span class="project-icon">🌀</span>
+                    <span><strong>Maze:</strong> بازی معمایی ماز</span>
+                </div>
+                <div class="stars">★★★★★</div>
+            </li>
+            <li class="project-item">
+                <div class="project-info">
+                    <span class="project-icon">🔢</span>
+                    <span><strong>Number:</strong> بازی ریاضی</span>
+                </div>
+                <div class="stars">★★★★★</div>
+            </li>
+            <li class="project-item">
+                <div class="project-info">
+                    <span class="project-icon">🔫</span>
+                    <span><strong>3D Shooter:</strong> بازی شوتر سه‌بعدی</span>
+                </div>
+                <div class="stars">★★★★★</div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- بخش 6: ورزش و افتخارات -->
+    <div class="section-card animate-up">
+        <h2><span>🏆</span> ورزش و افتخارات</h2>
+<p>علاوه بر برنامه‌نویسی، در ورزش‌های زیر هم فعالیت دارم:</p>
+        <div class="sports-list">
+            <span class="sport-tag">شطرنج</span>
+            <span class="sport-tag">فوتبال</span>
+            <span class="sport-tag">بسکتبال</span>
+            <span class="sport-tag">بدمینتون</span>
+        </div>
+
+        <h3>افتخارات شطرنج:</h3>
+        <ul class="achievements-list">
+            <li class="achievement-item"><strong>قهرمان منطقه ۳ (تیمی)</strong></li>
+            <li class="achievement-item"><strong>قهرمان منطقه ۳ (فردی)</strong></li>
+            <li class="achievement-item"><strong>نایب قهرمان منطقه ۱ (تیمی)</strong></li>
+            <li class="achievement-item"><strong>نایب قهرمان منطقه ۱ (فردی)</strong></li>
+            <li class="achievement-item"><strong>نایب قهرمان جام جنگ رمضان</strong></li>
+            <li class="achievement-item"><strong>عضو تیم لیگ دسته دو پسران (قهرمان)</strong></li>
+            <li class="achievement-item"><strong>مقام‌های برتر در چندین تورنومنت</strong></li>
+        </ul>
+    </div>
+
+    <!-- بخش 7: تحصیلی -->
+    <div class="section-card animate-up">
+        <h2><span>📚</span> سوابق تحصیلی</h2>
+        <ul class="achievements-list">
+            <li class="achievement-item"><strong>معدل راهنمایی:</strong> ۲۰ (تمام نمرات)</li>
+            <li class="achievement-item"><strong>آزمون ورودی:</strong> قبولی در آزمون مدرسه نمونه</li>
+            <li class="achievement-item"><strong>مدرسه فعلی:</strong> دبیرستان موسی صدر (رشته ریاضی فیزیک)</li>
+        </ul>
+    </div>
+
+    <!-- بخش 8: ارتباط با من -->
+    <div class="section-card comment-section animate-up">
+        <!-- آیکون کامنت در بالا سمت راست -->
+        <div class="comment-icon" title="ارسال کامنت">💬</div>
+        
+        <h2><span>✉️</span> ارتباط با من</h2>
+        <p>
+            اگر سوالی داری، می‌خوای در مورد پروژه‌هام صحبت کنی یا فقط می‌خوای یه پیام بفرستی، 
+            روی دکمه زیر کلیک کن تا به صفحه کامنت‌ها بری.
+        </p>
+        
+        <div style="margin-top: 30px;">
+            <a href="comment.html" class="btn-comment">
+                رفتن به صفحه کامنت‌ها 💬
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // جاوااسکریپت برای تعاملی کردن صفحه
+    document.addEventListener('DOMContentLoaded', () => {
+        const cards = document.querySelectorAll('.section-card');
+        const skills = document.querySelectorAll('.skill-item');
+
+        // انیمیشن اسکرول (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+
+        // افکت کلیک روی مهارت‌ها
+        skills.forEach(skill => {
+            skill.addEventListener('click', () => {
+                skill.style.transform = 'scale(1.2) rotate(10deg)';
+                setTimeout(() => {
+                    skill.style.transform = 'scale(1) rotate(0deg)';
+                }, 300);
+            });
+        });
+
+        // تابع خروج
+        function exitSite() {
+            // تلاش برای بستن پنجره (فقط در صورتی که توسط اسکریپت باز شده باشد کار می‌کند)
+            window.close();
+            
+            // اگر مرورگر اجازه نداد، کاربر را به صفحه اصلی گوگل یا یک صفحه خالی هدایت کن
+            alert("مرورگر شما اجازه بستن صفحه را نمی‌دهد. لطفاً تب را ببندید.");
+            // جایگزین: هدایت به صفحه اصلی
+            // window.location.href = "about:blank";
+        }
+    });
+</script>
+
+</body>
+</html>
